@@ -1,0 +1,5 @@
+model,best_accuracy,checkpoint_path
+simplecnn,79.87,/home/jixia/exp/ViT/results/checkpoints/simplecnn_best_model.pth
+resnet18,87.17,/home/jixia/exp/ViT/results/checkpoints/resnet18_best_model.pth
+resnet50,84.15,/home/jixia/exp/ViT/results/checkpoints/resnet50_best_model.pth
+vit,53.98,/home/jixia/exp/ViT/results/checkpoints/vit_best_model.pth

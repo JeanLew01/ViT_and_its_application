@@ -1,0 +1,2 @@
+model,best_accuracy,checkpoint_path
+simplecnn,80.65,/home/jixia/exp/ViT/results/checkpoints/simplecnn_best_model.pth

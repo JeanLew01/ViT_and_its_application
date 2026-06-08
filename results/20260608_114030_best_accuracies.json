@@ -1,0 +1,7 @@
+[
+  {
+    "model": "simplecnn",
+    "best_accuracy": 80.65,
+    "checkpoint_path": "/home/jixia/exp/ViT/results/checkpoints/simplecnn_best_model.pth"
+  }
+]

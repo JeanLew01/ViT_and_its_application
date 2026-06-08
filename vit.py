@@ -79,7 +79,7 @@ class Attention(nn.Module):
 
         return x
 
-class Mlp(nn.module):
+class Mlp(nn.Module):
     def __init__(self, in_features, hidden_features=None, out_features=None, act_layer=nn.GELU, drop=0.):
         # in_features: input feature dimension; hidden_features: hidden layer dimension = 4*in_features; out_features: output feature dimension = in_features;
         super().__init__()
@@ -180,9 +180,9 @@ class VisionTransformer(nn.Module):
             self.pre_logits = nn.Identity() # identity layer for pre-logits representation
 
         self.head = nn.Linear(self.num_features, num_classes) if num_classes > 0 else nn.Identity() # classification head
-        self.head_list = None
+        self.head_dist = None
         if distilled:
-            self.head_list = nn.Linear(embed_dim, num_classes) if num_classes > 0 else nn.Identity() # distillation head for distillation training
+            self.head_dist = nn.Linear(embed_dim, num_classes) if num_classes > 0 else nn.Identity() # distillation head for distillation training
         
         # parameter initialization
         nn.init.trunc_normal_(self.pos_embed, std=0.02) # initialize
@@ -210,13 +210,14 @@ class VisionTransformer(nn.Module):
 
 
     def forward(self,x):
-        B = x.shape[0] # batch size
         x = self.forward_features(x) # get features from transformer blocks
         if self.head_dist is not None:
-            x, x_dist = self.head(x[0]),self.head_list(x[1])
+            x, x_dist = self.head(x[0]), self.head_dist(x[1])
             if self.training and not torch.jit.is_scripting():
                 return x, x_dist
+            return (x + x_dist) / 2
         else:
+            x = self.pre_logits(x)
             x = self.head(x)
         return x
     
@@ -232,3 +233,15 @@ class VisionTransformer(nn.Module):
         elif isinstance(m, nn.LayerNorm):
             nn.init.zeros_(m.bias) # initialize layer normalization biases to zero
             nn.init.ones_(m.weight) # initialize layer normalization weights to one
+    
+def vit_base_patch16_224(num_classes:int=1000, **kwargs):
+    model = VisionTransformer(img_size=224,
+                              patch_size=16,
+                              embed_dim=768,
+                              depth=12,
+                              num_heads=8,
+                              mlp_ratio=4,
+                              qkv_bias=True,
+                              norm_layer=partial(nn.LayerNorm, eps=1e-6),
+                              num_classes=num_classes, **kwargs)
+    return model

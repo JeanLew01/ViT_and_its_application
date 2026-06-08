@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+
+data/
+model_pth/
+results/checkpoints/
+*.pth
+
+.DS_Store

@@ -1,12 +1,20 @@
 import sys
 sys.path.append('./ViT')
-from ViT.resnet import resnet18, resnet50
+try:
+    from ViT.resnet import resnet18, resnet50
+except ImportError:
+    resnet18 = None
+    resnet50 = None
+
 from ViT.vit import VisionTransformer
 
 model_dict = {
-    'resnet18': resnet18,
-    'resnet50': resnet50,
     'vit': VisionTransformer}
+
+if resnet18 is not None:
+    model_dict['resnet18'] = resnet18
+if resnet50 is not None:
+    model_dict['resnet50'] = resnet50
 
 def create_model(model_name, **kwargs):
     if model_name in model_dict:

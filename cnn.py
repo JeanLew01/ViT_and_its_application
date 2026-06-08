@@ -14,15 +14,17 @@ class simplecnn(nn.Module):
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=2, stride=2)
         )
+        self.avgpool = nn.AdaptiveAvgPool2d((4, 4))
         
         self.classifier = nn.Sequential(
-            nn.Linear(256 * 28 * 28, 1024),
+            nn.Linear(256 * 4 * 4, 1024),
             nn.ReLU(inplace=True),
             nn.Linear(1024, num_classes)
         )
 
     def forward(self,x):
         x = self.features(x)
-        x = x.view(x.size(0), -1) # flatten to (B, 256*28*28)
+        x = self.avgpool(x)
+        x = x.view(x.size(0), -1) # flatten to (B, 256*4*4)
         x = self.classifier(x) # (B, num_classes)
         return x

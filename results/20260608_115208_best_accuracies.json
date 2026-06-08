@@ -1,0 +1,22 @@
+[
+  {
+    "model": "simplecnn",
+    "best_accuracy": 79.87,
+    "checkpoint_path": "/home/jixia/exp/ViT/results/checkpoints/simplecnn_best_model.pth"
+  },
+  {
+    "model": "resnet18",
+    "best_accuracy": 87.17,
+    "checkpoint_path": "/home/jixia/exp/ViT/results/checkpoints/resnet18_best_model.pth"
+  },
+  {
+    "model": "resnet50",
+    "best_accuracy": 84.15,
+    "checkpoint_path": "/home/jixia/exp/ViT/results/checkpoints/resnet50_best_model.pth"
+  },
+  {
+    "model": "vit",
+    "best_accuracy": 53.98,
+    "checkpoint_path": "/home/jixia/exp/ViT/results/checkpoints/vit_best_model.pth"
+  }
+]
